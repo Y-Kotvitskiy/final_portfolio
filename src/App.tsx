@@ -1,21 +1,29 @@
-import React from 'react';
+import { Outlet } from 'react-router-dom';
 import './App.scss';
+import Header from './modules/Header';
+import Footer from './modules/Footer';
+import { ProductCatalogProvider } from './ProductCatalogContext';
+import { ProductDetailProvider } from './ProductDetailContext';
+import { useSelector } from 'react-redux';
+import { RootState } from './store/index';
+import { useEffect } from 'react';
 
-interface Props {
-  onClick: () => void;
-  children: React.ReactNode;
-}
+export const App = () => {
+  const theme = useSelector((state: RootState) => state.layoutTheme.theme);
 
-export const Provider: React.FC<Props> = React.memo(({ onClick, children }) => (
-  <button type="button" onClick={onClick}>
-    {children}
-  </button>
-));
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+  }, [theme]);
 
-export const App: React.FC = () => {
   return (
-    <div className="starter">
-      <Provider onClick={() => ({})}>TodoList</Provider>
-    </div>
+    <ProductCatalogProvider>
+      <ProductDetailProvider>
+        <div className="App App__container">
+          <Header />
+          <Outlet />
+          <Footer />
+        </div>
+      </ProductDetailProvider>
+    </ProductCatalogProvider>
   );
 };
