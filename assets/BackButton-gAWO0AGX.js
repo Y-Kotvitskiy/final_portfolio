@@ -1,0 +1,1 @@
+import{u as o,e,j as t,I as c}from"./index-DNSiyiMP.js";const r="_buttonBack_rbonc_147",u={buttonBack:r},l=()=>{const{t:a}=o(),s=e();return t.jsxs("a",{href:"#",className:u.buttonBack,onClick:n=>{n.preventDefault(),s(-1)},children:[t.jsx(c,{iconStyles:{image:["arrowLeft"]}}),t.jsx("span",{children:a("product-detail.back")})]})};export{l as B};
