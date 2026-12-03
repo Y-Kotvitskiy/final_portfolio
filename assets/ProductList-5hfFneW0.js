@@ -1,0 +1,1 @@
+import{j as t,t as o}from"./index-B9hBBbSN.js";const i="_productsList_1xiee_211",c={productsList:i},e=({pageProducts:r})=>t.jsx("div",{className:c.productsList,children:r.map(s=>t.jsx(o,{product:s},s.id))});export{e as P};
